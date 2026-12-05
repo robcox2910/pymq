@@ -1,3 +1,8 @@
+---
+title: "Leases and acks: borrowing a message"
+description: "How a broker lends a message to a consumer for a while and takes it back if no ack arrives, so a crashed worker loses nothing."
+---
+
 # Leases and Acks (Borrowing a Message)
 
 ## Library Due Dates
@@ -74,7 +79,7 @@ kim's ack accepted? True
 - A put of an id that is currently leased counts as a duplicate.
 - Closing the queue drops consumers and leases without requeueing.
 
-## What's Next?
+## What's Next
 
 When a handler says "not this time", the message waits before its next try:
 see [Retries and Delays](retries-and-delays.md).

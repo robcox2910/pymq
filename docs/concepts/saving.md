@@ -1,3 +1,8 @@
+---
+title: "Saving queues: closing up for the night"
+description: "How PyMQ saves its queues to a file and loads them back, and how it writes the file so a crash never leaves half of it."
+---
+
 # Saving Queues (Closing Up for the Night)
 
 ## The Filing Cabinet
@@ -67,7 +72,7 @@ such a giant one fails.
 - Unacknowledged messages are delivered again.
 - Damaged or foreign files are refused and left untouched.
 
-## Next Up
+## What's Next
 
 That's the bakery counter done. Part 2 turns it into a real post office that
 programs reach over the network. Head to [The Broker](broker.md).

@@ -1,10 +1,54 @@
 ---
 title: "Build your own message queue in Python"
+description: "How a message queue works, built from scratch in Python: queues, pub/sub, priorities, acks and leases, retries, dead letters and a networked broker, explained simply."
 ---
 
-# PyMQ: Build your own message queue in Python
+# PyMQ: Build Your Own Message Queue in Python
 
-## The Bakery Counter
+A message queue is like the counter in a busy bakery: the baker puts loaves
+on it, and customers take them off one at a time, so neither has to wait
+for the other. PyMQ is a message queue built from scratch, first inside one
+program and then as a broker that programs reach over the network.
+
+## What You'll Learn
+
+- How messages line up first in, first out, and how urgent ones jump the queue.
+- How one message can reach many readers with publish/subscribe.
+- How acks and leases make sure a crashed worker's message goes to someone else.
+- How retries, delays and dead letters deal with messages that keep failing.
+- How a broker shares messages fairly between many clients over the network.
+
+## Where to Start
+
+1. Build one yourself first: the [step-by-step tutorial](tutorial.md) has
+   you write a small message queue, with acks, redelivery and topics, in
+   about 70 lines of plain Python.
+2. Then read [Queues](concepts/queues.md) to see how messages line up.
+3. After that, follow the menu in order. Each page builds on the one
+   before.
+
+## Install
+
+You need Python 3.14 or newer. Install PyMQ with pip, Python's tool for
+installing packages, which comes with Python:
+
+```bash
+pip install fromscratch-pymq
+```
+
+Then start a broker with the `pymq-broker` command. It listens on
+127.0.0.1 port 5672 until you press Ctrl-C. Run `pymq-broker --help` to
+see its options.
+
+Or get the whole series at once with `pip install fromscratch-pystack`.
+To read the code or run the tests, clone it from
+[GitHub](https://github.com/robcox2910/pymq) and install
+[uv](https://docs.astral.sh/uv/getting-started/installation/), then run
+`uv sync --all-extras` and `uv run pytest` inside the folder. From a clone,
+start the broker with `uv run pymq-broker`, and try the scripts in the
+`examples/` folder with `uv run python examples/work_queue.py`.
+
+## How a Message Queue Works
 
 Imagine a busy bakery. The baker puts fresh loaves on the counter.
 Customers line up and take loaves one at a time, first come first
@@ -45,7 +89,7 @@ a copy. Like a newsletter -- one writer, many readers.
 Some messages are more urgent than others. A **priority queue** lets
 important messages jump ahead, like an express checkout lane.
 
-### 4. Acknowledgment -- Signing for a Package
+### 4. Acknowledgement -- Signing for a Package
 
 When a consumer takes a message, they **acknowledge** it to say
 "I got it, you can delete it." If processing fails, the consumer can
@@ -67,7 +111,7 @@ When a consumer takes a message, they **acknowledge** it to say
 | **Topic** | TV channel | Named stream of messages |
 | **Priority Queue** | Express lane | Urgent messages first |
 | **Dead Letter Queue** | Returned mail | Failed messages go here |
-| **Acknowledgment** | Signing for a package | Confirm you processed it |
+| **Acknowledgement** | Signing for a package | Confirm you processed it |
 
 ## Part 1: The Bakery Counter
 
@@ -98,24 +142,8 @@ connections at once, one small step at a time). Read these in order:
 9. [Slow Subscribers](concepts/slow-subscribers.md) -- the full letterbox
 10. [Reconnecting Clients](concepts/reconnecting-clients.md) -- walking back in after the door closed
 
-Want to see it run? Try the scripts in the `examples/` folder, or start a
-broker with `pymq-broker`.
 
-## Install
+Then [Property Testing](property-testing.md) shows how PyMQ checks that
+every letter is accounted for, whatever you throw at it.
 
-PyMQ needs Python 3.14 or newer. Install it with pip, the tool that comes
-with Python for adding packages:
-
-```bash
-pip install fromscratch-pymq
-```
-
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pymq). The project uses [uv](https://docs.astral.sh/uv/getting-started/installation/) to run its tests, so install that first, then run `uv sync --all-extras` and `uv run pytest` inside the folder. If you installed with pip, start a broker with `pymq-broker`; from a clone, use `uv run pymq-broker`.
-
-## Let's Start!
-
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a small message queue,
-with acks, redelivery and topics, in about 70 lines of plain Python.
-
-Or head to [Queues](concepts/queues.md) to learn how messages line up.
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.

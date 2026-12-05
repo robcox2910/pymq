@@ -1,3 +1,8 @@
+---
+title: "Bindings: a PO box while you are on holiday"
+description: "How a binding copies topic announcements into a queue, so they wait there until a consumer collects them."
+---
+
 # Bindings (A PO Box While You Are on Holiday)
 
 ## The PO Box
@@ -56,7 +61,7 @@ collected: Wish you were here post.card
 - A full bound queue is counted in `binding_drops`.
 - Deleting a queue removes its bindings.
 
-## What's Next?
+## What's Next
 
 See [The Broker](broker.md) for how queues, topics and bindings fit
 together. Then find out what happens when one reader can't keep up:

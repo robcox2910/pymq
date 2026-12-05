@@ -1,3 +1,8 @@
+---
+title: "Priority queues: the express lane"
+description: "How a priority queue lets urgent messages jump ahead of the rest, like an express checkout lane."
+---
+
 # Priority Queue
 
 ## The Express Lane
@@ -34,7 +39,7 @@ print(msg.body)  # SERVER DOWN! (priority 0 is the most urgent here)
 - Equal priority messages follow FIFO order.
 - Default priority is 0.
 
-## Next Up
+## What's Next
 
 What happens when a message can't be processed?
 Head to [Dead Letter Queue](dead-letter.md).

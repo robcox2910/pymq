@@ -1,3 +1,8 @@
+---
+title: "The message broker: the sorting room"
+description: "How a message broker holds queues and topics for many programs that reach it over the network, with PyMQ's BrokerServer and BrokerClient."
+---
+
 # The Broker (The Sorting Room)
 
 ## The Post Office Sorting Room
@@ -80,11 +85,11 @@ stats: BrokerStats(queues=1, subscriptions=1, bindings=0, binding_drops=0)
   announced; two catch-all queues do not ping-pong announcements.
 - Deleting a queue forgets its bindings and consumer tags.
 
-## What's Next?
+## See Also
+
+- [PyStack](https://robcox2910.github.io/pystack/) -- the `mqnet` demo visits the broker's networked post office: a worker crashes and its job goes to another.
+
+## What's Next
 
 The broker's notice board uses topic names with wildcards. Head to
 [Topics and Wildcards](topics-and-wildcards.md).
-
-## See also
-
-- [PyStack](https://robcox2910.github.io/pystack/) -- the `mqnet` demo visits the broker's networked post office: a worker crashes and its job goes to another.

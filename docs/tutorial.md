@@ -70,6 +70,7 @@ the back of the line. If nobody has used that queue name before, the broker
 makes a new empty line for it. A second method lets you peek at what is
 waiting, front first. Add both to `Broker`:
 
+<!-- fmt:off -->
 ```python
     def put(self, queue_name, body):
         """Add a message to the back of a queue, making the queue if it's new."""
@@ -81,6 +82,7 @@ waiting, front first. Add both to `Broker`:
         """List what the messages waiting in a queue say, front of the line first."""
         return [message.body for message in self.queues.get(queue_name, [])]
 ```
+<!-- fmt:on -->
 
 Try it:
 
@@ -105,6 +107,7 @@ When a message is handed out, the broker doesn't throw it away. It moves
 it to the `unacked` shelf, keyed by its id. Only when the consumer calls `ack` (short for acknowledge, like signing
 for a parcel) does the broker forget it for good. Add these to `Broker`:
 
+<!-- fmt:off -->
 ```python
     def get(self, queue_name):
         """Hand out the message at the front of a queue, or None if it's empty."""
@@ -120,6 +123,7 @@ for a parcel) does the broker forget it for good. Add these to `Broker`:
         """Say a message is finished with, so the broker can forget it for good."""
         self.unacked.pop(msg_id, None)
 ```
+<!-- fmt:on -->
 
 Try it:
 
@@ -159,6 +163,7 @@ the data inside is broken. Without a limit, that message would go round
 and round forever. So after `max_attempts` tries the broker gives up and
 puts it in `dead_letters`, where a person can look at it later.
 
+<!-- fmt:off -->
 ```python
     def requeue_unacked(self):
         """Pretend the ack timer ran out: put every unacked message back at the front."""
@@ -169,6 +174,7 @@ puts it in `dead_letters`, where a person can look at it later.
                 self.dead_letters.append(message)
         self.unacked.clear()
 ```
+<!-- fmt:on -->
 
 Here Kim takes the croissants and trips over the cat before she can ack:
 
@@ -206,6 +212,7 @@ each one. That way every subscriber acks their own copy in their own time.
 RabbitMQ's fanout exchange works in a similar way, copying each message
 into every queue bound to it.
 
+<!-- fmt:off -->
 ```python
     def subscribe(self, topic, queue_name):
         """Ask for a copy of everything published on a topic to land in a queue."""
@@ -217,6 +224,7 @@ into every queue bound to it.
         for queue_name in self.topics.get(topic, []):
             self.put(queue_name, body)
 ```
+<!-- fmt:on -->
 
 Try it:
 

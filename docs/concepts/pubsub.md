@@ -1,3 +1,8 @@
+---
+title: "Pub/sub: one message, many readers"
+description: "How publish/subscribe sends one message to every subscriber of a topic, like a newsletter, with PyMQ's PubSub."
+---
+
 # Pub/Sub
 
 ## The Newsletter
@@ -18,7 +23,7 @@ Publisher sends "Breaking News!"
 
 ## Topics -- TV Channels
 
-Messages are organized into **topics** (like TV channels). You
+Messages are organised into **topics** (like TV channels). You
 subscribe to the channels you care about:
 
 ```python
@@ -56,7 +61,7 @@ so problems are never hidden, and never spoil it for everyone else.
 - Unsubscribing stops delivery.
 - A crashing subscriber doesn't stop the others; `DeliveryError` reports it.
 
-## Next Up
+## What's Next
 
 Some messages are more urgent than others.
 Head to [Priority Queue](priority.md).

@@ -1,3 +1,8 @@
+---
+title: "Slow subscribers: the overflowing letterbox"
+description: "What a broker does when one subscriber can't keep up, and how PyMQ's outboxes keep one slow reader from holding up the rest."
+---
+
 # Slow Subscribers (The Overflowing Letterbox)
 
 ## The Overflowing Letterbox
@@ -111,7 +116,7 @@ connections that have since closed.
   every event and every message, and `broker.stats` shows drops for the
   stalled one.
 
-## What's Next?
+## What's Next
 
 When a connection drops altogether, the client has to dial back in and set
 everything up again: see [Reconnecting Clients](reconnecting-clients.md).

@@ -1,3 +1,8 @@
+---
+title: "Topics and wildcards: postcodes for messages"
+description: "How dotted topic names and the * and # wildcards decide which subscribers get each message in PyMQ's broker."
+---
+
 # Topics and Wildcards
 
 ## Postcodes and Sorting Machines
@@ -81,7 +86,7 @@ find them, and so does a catch-all `#`.
 - Patterns like `a*` and `#x` are rejected.
 - Ten `#`s followed by `z` against 50 words finishes instantly (no exponential backtracking).
 
-## Next Up
+## What's Next
 
 These topics build on the newsletter idea from [Pub/Sub](pubsub.md). Next,
 see how a queue lends out a message and gets it back:
