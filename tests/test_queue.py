@@ -67,7 +67,7 @@ class TestMessageQueueBasics:
 
 
 class TestMessageQueueAcknowledge:
-    """Verify message acknowledgment."""
+    """Verify message acknowledgement."""
 
     def test_acknowledge_removes_in_flight(self) -> None:
         """Acknowledging a message should permanently remove it."""

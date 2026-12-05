@@ -24,7 +24,7 @@ describe, is the grown-up version of what you're about to write.
 
 Make a new file called `tiny_mq.py` and build it up as you go.
 
-## Step 1: A message and an empty broker
+## Step 1: A Message and an Empty Broker
 
 A message is a small parcel of data. Yours has an id number so the broker
 can tell messages apart, a body saying what it's about, and a count of how
@@ -63,7 +63,7 @@ class Broker:
 A `deque` (say "deck") is a list that is quick to add to and take from at
 both ends, which is what a queue needs.
 
-## Step 2: Join the back of the line
+## Step 2: Join the Back of the Line
 
 Putting a message on a queue gives it the next id number and adds it to
 the back of the line. If nobody has used that queue name before, the broker
@@ -98,7 +98,7 @@ print(broker.waiting("orders"))
 ['1 loaf', '2 croissants', '3 buns']
 ```
 
-## Step 3: Take from the front, and say thank you
+## Step 3: Take From the Front, and Say Thank You
 
 A consumer takes the message at the front of the line. This is FIFO,
 short for first in, first out, just like a queue at the bakery.
@@ -144,7 +144,7 @@ after the ack, unacked: 0
 The loaf left the line straight away, so nobody else could take it, but
 the broker still had it on the shelf until the ack.
 
-## Step 4: Send dropped messages back
+## Step 4: Send Dropped Messages Back
 
 The shelf is there because consumers fail. A program can crash halfway
 through a job, or lose its network connection, and then the message would
@@ -199,7 +199,7 @@ waiting: ['2 croissants', '3 buns']
 The croissants went back in front of the buns, and the next consumer got
 them on their second attempt.
 
-## Step 5: The newsletter
+## Step 5: The Newsletter
 
 So far each message goes to exactly one consumer, like a loaf of bread.
 Sometimes you want everyone to hear the news instead. That's called
@@ -240,7 +240,7 @@ print(broker.waiting("sam-inbox"), broker.waiting("kim-inbox"))
 ['Fresh bread at 9!'] ['Fresh bread at 9!']
 ```
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom. Save it as
 `tiny_mq.py` and run `python tiny_mq.py`:
@@ -370,7 +370,7 @@ attempt 2. The mystery cake crashed a worker three times, so the broker
 gave up on it and put it in the dead letters instead of trying forever.
 And one publish put a copy of the news in both inboxes.
 
-## Make it better
+## Make It Better
 
 Your broker works, but it has some gaps that real brokers have to fill.
 Here's one to try: after the timer runs out and someone else takes Kim's
