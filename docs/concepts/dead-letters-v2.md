@@ -1,3 +1,8 @@
+---
+title: "Dead letters, take two: the lost property office"
+description: "How PyMQ's broker moves messages that run out of attempts to a dead letter queue, with a note saying why."
+---
+
 # Dead Letters, Take Two (The Lost Property Office)
 
 ## Lost Property
@@ -67,7 +72,7 @@ purged: 1 left: 0
 - Exhausted retries give `max_attempts`; waiting too long gives
   `ttl_expired`.
 
-## What's Next?
+## What's Next
 
 How many messages does each consumer get at once? See
 [Fair Dispatch](fair-dispatch.md).

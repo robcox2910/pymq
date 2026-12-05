@@ -1,6 +1,8 @@
 # PyMQ
 
-**An educational message queue library built from scratch in Python.**
+Build your own message queue in Python, from a simple queue in one program to a broker that programs reach over the network.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 ## What Is a Message Queue?
 
@@ -184,7 +186,7 @@ puts the released version back, which is how you undo the override.
 - **FIFO Queue** -- First-in, first-out message storage
 - **Priority Queue** -- Urgent messages first, powered by heapq
 - **Pub/Sub** -- Publish to topics, subscribers get copies
-- **Acknowledgment** -- Confirm processing or reject for retry
+- **Acknowledgement** -- Confirm processing or reject for retry
 - **Dead Letter Queue** -- Failed messages collected for inspection
 - **Saving Queues** -- `save_queues` / `load_queues` keep waiting messages across restarts
 - **Message Factory** -- Auto-generated UUIDs and ISO timestamps

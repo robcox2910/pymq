@@ -1,3 +1,8 @@
+---
+title: "Queues: messages standing in line"
+description: "How a message queue lines messages up first in, first out, and how PyMQ's MessageQueue puts, takes and acknowledges them."
+---
+
 # Queues
 
 ## Standing in Line
@@ -51,7 +56,7 @@ the queue is keeping; `acknowledge` and `reject` find the real one by its
 - Unacknowledged messages can be requeued.
 - Editing a message you were handed never changes the queue.
 
-## Next Up
+## What's Next
 
 We have a simple queue. Now let's broadcast messages to multiple
 listeners. Head to [Pub/Sub](pubsub.md).

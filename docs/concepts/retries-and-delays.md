@@ -1,3 +1,8 @@
+---
+title: "Retries and delays: the snooze button"
+description: "How a broker waits longer before each new try of a failed message, doubling the delay each time, like a snooze button."
+---
+
 # Retries and Delays (The Snooze Button)
 
 ## Snooze Alarm
@@ -123,7 +128,7 @@ expires 5 s after it came back.
   when a dead letter is replayed: it is still waiting after its first
   use-by date and expires a full `message_ttl` after it came back.
 
-## What's Next?
+## What's Next
 
 Messages that run out of attempts are not thrown away: see
 [Dead Letters, Take Two](dead-letters-v2.md).

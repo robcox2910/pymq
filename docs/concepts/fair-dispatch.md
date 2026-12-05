@@ -1,3 +1,8 @@
+---
+title: "Fair dispatch: buffet plates"
+description: "How prefetch limits stop one consumer grabbing every message, so work is shared fairly between consumers."
+---
+
 # Fair Dispatch (Buffet Plates)
 
 ## Buffet Plates
@@ -54,7 +59,7 @@ wait as `ready` and go out as soon as someone acks.
 - Removing a consumer keeps the turn order fair for those that remain.
 - Higher-priority messages (lower numbers) are handed out first.
 
-## What's Next?
+## What's Next
 
 Messages often get sent twice over a network. Head to
 [Idempotency](idempotency.md) to see how the queue spots a repeat.

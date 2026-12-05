@@ -1,3 +1,8 @@
+---
+title: "Dead letter queues: returned mail"
+description: "How a dead letter queue catches messages that keep failing, so they can be looked at instead of lost."
+---
+
 # Dead Letter Queue
 
 ## Returned Mail
@@ -44,7 +49,7 @@ raises `ValueError`, because it isn't a real setting.
 - Dead letter messages can be retrieved for inspection.
 - A retry limit below zero is refused.
 
-## What's Next?
+## What's Next
 
 You've learned the core ideas of message queuing: queues, pub/sub,
 priorities, and dead letter handling. Real messaging systems such as

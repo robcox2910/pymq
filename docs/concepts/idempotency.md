@@ -1,3 +1,8 @@
+---
+title: "Idempotency: safe to send twice"
+description: "How a message ID lets a queue spot a message sent twice over the network and keep only one copy."
+---
+
 # Idempotency (Safe to Send Twice)
 
 ## Raffle Ticket Numbers
@@ -51,7 +56,7 @@ new. An id that is still waiting in the queue is always treated as a repeat.
 - A duplicate never raises "queue full", even when the queue is full.
 - An id that is still queued is never stored twice.
 
-## What's Next?
+## What's Next
 
 Next, a way to keep announcements from the notice board until someone
 collects them: [Bindings](bindings.md).

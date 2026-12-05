@@ -1,3 +1,8 @@
+---
+title: "Reconnecting clients: ringing back after the line drops"
+description: "How PyMQ's client notices a dropped connection, dials the broker again and sets up its subscriptions and consumers once more."
+---
+
 # Reconnecting Clients (Ringing Back After the Line Drops)
 
 ## Ringing a Friend Back
@@ -176,7 +181,7 @@ extra copy behind.
   cancelled, so its parcels are not used up by lease timeouts.
 - Once `close` has started, late pushes start no new handlers.
 
-## What's Next?
+## What's Next
 
 That's every piece of the post office. To see how we check it all works for
 any input, head to [Property Testing](../property-testing.md).

@@ -1,3 +1,8 @@
+---
+title: "Property testing a message queue"
+description: "How PyMQ uses Hypothesis to check that every message put in comes out exactly once, and to compare the queue with a simple model of itself."
+---
+
 # Property Testing (Every Letter Accounted For)
 
 ## The Postal Inspector
@@ -431,3 +436,7 @@ you put in any pile of messages and then take them all out, what must be
 true of the priorities you get back? What's the strategy that makes the
 pile? What's the `assert`? Run it and watch it pass. Then break `get` on
 purpose and watch the inspector find it.
+
+## What's Next
+
+That's the last page. Head back to the [home page](index.md) for the full list, or build the [tutorial](tutorial.md) queue if you haven't yet.
