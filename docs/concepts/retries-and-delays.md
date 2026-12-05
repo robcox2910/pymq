@@ -125,5 +125,5 @@ expires 5 s after it came back.
 
 ## What's Next?
 
-Messages that run out of attempts are not thrown away: see the dead letter
-box.
+Messages that run out of attempts are not thrown away: see
+[Dead Letters, Take Two](dead-letters-v2.md).

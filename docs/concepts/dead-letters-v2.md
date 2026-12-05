@@ -69,4 +69,5 @@ purged: 1 left: 0
 
 ## What's Next?
 
-How many messages does each consumer get at once? See fair dispatch.
+How many messages does each consumer get at once? See
+[Fair Dispatch](fair-dispatch.md).

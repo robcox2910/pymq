@@ -58,4 +58,6 @@ collected: Wish you were here post.card
 
 ## What's Next?
 
-See the broker page for how queues, topics and bindings fit together.
+See [The Broker](broker.md) for how queues, topics and bindings fit
+together. Then find out what happens when one reader can't keep up:
+[Slow Subscribers](slow-subscribers.md).

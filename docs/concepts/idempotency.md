@@ -53,5 +53,5 @@ new. An id that is still waiting in the queue is always treated as a repeat.
 
 ## What's Next?
 
-Messages can also wait: delays, expiry and the dead letter box are all
-part of the same queue storage.
+Next, a way to keep announcements from the notice board until someone
+collects them: [Bindings](bindings.md).

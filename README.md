@@ -35,7 +35,7 @@ q.put("baguette")
 
 # Customers take them in order
 msg = q.get()
-print(msg.body)  # "sourdough" (first in, first out!)
+print(msg.body)  # sourdough (first in, first out!)
 
 # Tell the bakery you got it
 q.acknowledge(msg)
@@ -83,7 +83,7 @@ pq.put("lunch order", priority=5)
 
 # Highest priority comes out first
 msg = pq.get()
-print(msg.body)  # "FIRE ALARM!" (priority 1 beats 5 and 10)
+print(msg.body)  # FIRE ALARM! (priority 1 beats 5 and 10)
 ```
 
 ### Returned Mail -- Dead Letter Queue
@@ -106,7 +106,7 @@ q.reject(msg)     # too many retries -- moved to dead letter queue
 
 # Check the dead letter queue
 failed = q.get_dead_letter()
-print(failed.body)  # "fragile package"
+print(failed.body)  # fragile package
 ```
 
 ## The Real Post Office -- Networked Broker
@@ -193,8 +193,8 @@ puts the released version back, which is how you undo the override.
 ## Quick Start
 
 ```bash
-# Install with uv
-uv add pymq
+# Install from PyPI
+pip install fromscratch-pymq
 
 # Or install from source
 git clone https://github.com/robcox2910/pymq.git

@@ -56,5 +56,5 @@ wait as `ready` and go out as soon as someone acks.
 
 ## What's Next?
 
-Next the broker puts all this behind a network connection, so consumers can
-live in other programs.
+Messages often get sent twice over a network. Head to
+[Idempotency](idempotency.md) to see how the queue spots a repeat.

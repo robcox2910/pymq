@@ -17,6 +17,7 @@ figure out what went wrong.
 from pymq.queue import MessageQueue
 
 q = MessageQueue("orders", max_retries=2)
+q.put("order #42")
 
 msg = q.get()
 # Processing fails... message goes back on the queue
@@ -29,6 +30,7 @@ msg = q.get()
 q.reject(msg)  # too many retries -- moved to dead letter queue!
 
 dlq_msg = q.get_dead_letter()  # Retrieve from DLQ for inspection
+print(dlq_msg.body, dlq_msg.retries)  # order #42 3
 ```
 
 `max_retries` is a whole number, 0 or more. With 0, the first rejection
@@ -44,7 +46,9 @@ raises `ValueError`, because it isn't a real setting.
 
 ## What's Next?
 
-You've learned every concept in message queuing! Queues, pub/sub,
-priorities, and dead letter handling. These are the same patterns
-used by RabbitMQ, Apache Kafka, Amazon SQS, and every major
-messaging system in the world.
+You've learned the core ideas of message queuing: queues, pub/sub,
+priorities, and dead letter handling. Real messaging systems such as
+RabbitMQ and Amazon SQS are built from ideas like these.
+
+Next, keep your messages safe when the program stops. Head to
+[Saving Queues](saving.md).

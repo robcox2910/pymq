@@ -83,4 +83,6 @@ find them, and so does a catch-all `#`.
 
 ## Next Up
 
-Back to [Pub/Sub](pubsub.md) for the newsletter idea these topics build on.
+These topics build on the newsletter idea from [Pub/Sub](pubsub.md). Next,
+see how a queue lends out a message and gets it back:
+[Leases and Acks](leases-and-acks.md).
