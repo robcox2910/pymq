@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Bindings (A PO Box While You Are on Holiday): concepts/bindings.md
   - The Broker (The Sorting Room): concepts/broker.md
   - Dead Letter Queue: concepts/dead-letter.md
