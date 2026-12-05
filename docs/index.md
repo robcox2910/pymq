@@ -100,4 +100,8 @@ Or get the whole series at once with `pip install fromscratch-pystack`. To read 
 
 ## Let's Start!
 
-Head to [Queues](concepts/queues.md) to learn how messages line up.
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a small message queue,
+with acks, redelivery and topics, in about 70 lines of plain Python.
+
+Or head to [Queues](concepts/queues.md) to learn how messages line up.
