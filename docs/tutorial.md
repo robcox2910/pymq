@@ -394,3 +394,13 @@ shows a fix for that and for several other things:
   [saving queues](concepts/saving.md).
 
 Or install PyMQ and compare it with yours: `pip install fromscratch-pymq`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyMQ docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyLLM](https://robcox2910.github.io/pyllm/tutorial/): you'll build a tiny language model that counts letters in Pokémon names, then rolls dice to invent new ones.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
