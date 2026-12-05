@@ -160,11 +160,11 @@ extra copy behind.
   restart reaches both the subscriber and the bound queue.
 - Cancelled consumers and subscriptions, and deleted queues, are not
   replayed; a replay step the broker refuses is logged and the rest go on.
-- **Acks from an old connection** (Review Focus 2): `touch` and `ack` on a
+- **Acks from an old connection**: `touch` and `ack` on a
   delivery from before the drop return `False`, the server sees no settle
   request at all, and the redelivered copy is still leased until it is
   acked itself.
-- **A put whose answer is lost** (Review Focus 5): a test server stores
+- **A put whose answer is lost**: a test server stores
   the first put and then hangs up instead of answering. The client resends
   the same id and the queue holds exactly one message, with one duplicate
   counted.
@@ -175,3 +175,8 @@ extra copy behind.
 - A consumer the server knows but the client does not (an "orphan") is
   cancelled, so its parcels are not used up by lease timeouts.
 - Once `close` has started, late pushes start no new handlers.
+
+## What's Next?
+
+That's every piece of the post office. To see how we check it all works for
+any input, head to [Property Testing](../property-testing.md).

@@ -51,21 +51,21 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
-  - Bindings (A PO Box While You Are on Holiday): concepts/bindings.md
-  - The Broker (The Sorting Room): concepts/broker.md
+  - Queues: concepts/queues.md
+  - Pub/Sub: concepts/pubsub.md
+  - Priority Queue: concepts/priority.md
   - Dead Letter Queue: concepts/dead-letter.md
+  - Saving Queues (Closing Up for the Night): concepts/saving.md
+  - The Broker (The Sorting Room): concepts/broker.md
+  - Topics and Wildcards: concepts/topics-and-wildcards.md
+  - Leases and Acks (Borrowing a Message): concepts/leases-and-acks.md
+  - Retries and Delays (The Snooze Button): concepts/retries-and-delays.md
   - "Dead Letters, Take Two (The Lost Property Office)": concepts/dead-letters-v2.md
   - Fair Dispatch (Buffet Plates): concepts/fair-dispatch.md
   - Idempotency (Safe to Send Twice): concepts/idempotency.md
-  - Leases and Acks (Borrowing a Message): concepts/leases-and-acks.md
-  - Priority Queue: concepts/priority.md
-  - Pub/Sub: concepts/pubsub.md
-  - Queues: concepts/queues.md
-  - Reconnecting Clients (Ringing Back After the Line Drops): concepts/reconnecting-clients.md
-  - Retries and Delays (The Snooze Button): concepts/retries-and-delays.md
-  - Saving Queues (Closing Up for the Night): concepts/saving.md
+  - Bindings (A PO Box While You Are on Holiday): concepts/bindings.md
   - Slow Subscribers (The Overflowing Letterbox): concepts/slow-subscribers.md
-  - Topics and Wildcards: concepts/topics-and-wildcards.md
+  - Reconnecting Clients (Ringing Back After the Line Drops): concepts/reconnecting-clients.md
   - Property Testing (Every Letter Accounted For): property-testing.md
   # series-nav:start
   - The series:

@@ -24,11 +24,18 @@ subscribe to the channels you care about:
 ```python
 from pymq.pubsub import PubSub
 
+def my_handler(topic, message):
+    print(f"{topic}: {message}")
+
+def another_handler(topic, message):
+    print(f"Forecast: {message}")
+
 bus = PubSub()
 bus.subscribe("sports", my_handler)
 bus.subscribe("weather", another_handler)
 
 bus.publish("sports", "Team wins championship!")
+# sports: Team wins championship!
 # Only my_handler is called -- another_handler ignores sports
 ```
 

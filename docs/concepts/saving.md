@@ -38,7 +38,7 @@ PyMQ puts those messages back at the **front** of the line when it saves,
 so they are handed out again after a restart. (In a priority queue they go
 to the front of their own priority band: a more urgent message still goes
 first.) Real brokers such as
-RabbitMQ do the same thing.
+RabbitMQ also hand out unacknowledged messages again.
 
 ## Never a Half-Written File
 
@@ -66,3 +66,8 @@ such a giant one fails.
 - Dead letters and retry limits survive.
 - Unacknowledged messages are delivered again.
 - Damaged or foreign files are refused and left untouched.
+
+## Next Up
+
+That's the bakery counter done. Part 2 turns it into a real post office that
+programs reach over the network. Head to [The Broker](broker.md).

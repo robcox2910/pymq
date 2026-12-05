@@ -104,7 +104,7 @@ connections that have since closed.
 - Subscriptions on one connection take turns.
 - A push that fails because the connection closed stops the postie; any
   other failure is logged and the postie carries on.
-- **A subscriber that stops reading its socket** (Review Focus 3): one
+- **A subscriber that stops reading its socket**: one
   client subscribes to `#` with `max_pending=5` and never reads again,
   while another client subscribes too and consumes a queue. After 2 000
   events of about 1 KB and 10 queued messages, the working client gets

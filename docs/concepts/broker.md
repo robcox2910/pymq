@@ -19,8 +19,10 @@ receives those announcements too. If such a copy dies in its turn, it is
 *not* announced again: otherwise every death would breed another
 announcement, forever.
 
-**The broker forgets everything when it restarts.** The scheduler keeps the
-real records; the broker is just a fast sorting room.
+**The broker forgets everything when it restarts.** It was built for
+[PyScheduler](https://robcox2910.github.io/pyscheduler/), which keeps its own
+records of every job, so the broker can be just a fast sorting room. (The
+simpler Part 1 queues can be saved: see [Saving Queues](saving.md).)
 
 ## Using the Broker Directly
 
@@ -80,7 +82,8 @@ stats: BrokerStats(queues=1, subscriptions=1, bindings=0, binding_drops=0)
 
 ## What's Next?
 
-The broker is served over the network by later pieces of PyMQ.
+The broker's notice board uses topic names with wildcards. Head to
+[Topics and Wildcards](topics-and-wildcards.md).
 
 ## See also
 

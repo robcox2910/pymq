@@ -13,16 +13,16 @@ Consumer takes:  [A] first, then [B], then [C]
 ## Messages
 
 Each item in the queue is a **message** -- a piece of data with some
-metadata:
+metadata (extra facts about the data, like a postmark on a letter). Printed
+out, a message looks like this:
 
-```python
-Message(
-    id="msg-001",
-    body="Process order #42",
-    timestamp="2026-03-22T10:30:00",
-    priority=0,
-)
 ```
+Message(id='3f2b8c1e-5a7d-4e9b-9c0a-1d2e3f4a5b6c', body='Process order #42', timestamp='2026-03-22T10:30:00.123456+00:00', priority=0, retries=0)
+```
+
+The `id` is a random UUID (universally unique identifier), a label made up
+so that no two messages ever share one. The `timestamp` records when the
+message was made, and `retries` counts how many times it has been rejected.
 
 ## Queues in PyMQ
 
@@ -33,7 +33,8 @@ q = MessageQueue("orders")
 q.put("Process order #42")
 q.put("Process order #43")
 
-msg = q.get()     # "Process order #42" (first in, first out)
+msg = q.get()       # first in, first out
+print(msg.body)     # Process order #42
 q.acknowledge(msg)  # "Got it, delete it"
 ```
 

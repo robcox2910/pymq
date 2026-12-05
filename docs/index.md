@@ -69,12 +69,23 @@ When a consumer takes a message, they **acknowledge** it to say
 | **Dead Letter Queue** | Returned mail | Failed messages go here |
 | **Acknowledgment** | Signing for a package | Confirm you processed it |
 
+## Part 1: The Bakery Counter
+
+Part 1 is the queue that lives inside one program. Read these in order:
+
+1. [Queues](concepts/queues.md) -- messages lining up
+2. [Pub/Sub](concepts/pubsub.md) -- one message, many readers
+3. [Priority Queue](concepts/priority.md) -- the express lane
+4. [Dead Letter Queue](concepts/dead-letter.md) -- the returned-mail box
+5. [Saving Queues](concepts/saving.md) -- closing up for the night
+
 ## Part 2: A Real Post Office
 
 The bakery counter lives inside one program. A real post office has a
 building, a front door and many customers walking in from different
 streets. Part 2 grows PyMQ into a **networked broker** that runs on
-PyNet's own event loop. Read these in order:
+PyNet's own event loop (the part of a program that juggles many network
+connections at once, one small step at a time). Read these in order:
 
 1. [The Broker](concepts/broker.md) -- the sorting room behind the counter
 2. [Topics and Wildcards](concepts/topics-and-wildcards.md) -- the notice board
@@ -92,11 +103,14 @@ broker with `pymq-broker`.
 
 ## Install
 
+PyMQ needs Python 3.14 or newer. Install it with pip, the tool that comes
+with Python for adding packages:
+
 ```bash
 pip install fromscratch-pymq
 ```
 
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pymq).
+Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pymq). The project uses [uv](https://docs.astral.sh/uv/getting-started/installation/) to run its tests, so install that first, then run `uv sync --all-extras` and `uv run pytest` inside the folder. If you installed with pip, start a broker with `pymq-broker`; from a clone, use `uv run pymq-broker`.
 
 ## Let's Start!
 

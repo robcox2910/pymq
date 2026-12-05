@@ -17,7 +17,7 @@ This is the most important thing on this page: PyMQ promises that every
 message is delivered **at least once**. If a handler is slow, crashes or
 forgets to answer, the lease runs out and the message goes to somebody
 else. That means a handler may see the same message twice, so **make
-handlers safe to repeat** (see the idempotency page for how).
+handlers safe to repeat** (see [Idempotency](idempotency.md) for how).
 
 ## Leases in PyMQ
 
@@ -77,4 +77,4 @@ kim's ack accepted? True
 ## What's Next?
 
 When a handler says "not this time", the message waits before its next try:
-see retries and delays.
+see [Retries and Delays](retries-and-delays.md).
